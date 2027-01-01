@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>SentinelAI | Predictive Maintenance Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AI</div>
+        <div>
+          <h1>SentinelAI Predictive Maintenance</h1>
+          <p class="subtitle">Real-Time Industrial Equipment Health &amp; Failure Forecasting</p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span id="ws-status" class="status-pill status-connecting">Connecting...</span>
+        <span id="last-updated" class="muted-text">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- KPI Overview -->
+    <section aria-labelledby="kpi-heading" class="kpi-section">
+      <h2 id="kpi-heading" class="visually-hidden">Fleet Key Performance Indicators</h2>
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Monitored Assets</span>
+          <strong id="kpi-total" class="kpi-value">5</strong>
+          <span class="kpi-sub">5-Axis CNC, Press, Pump, Compressor, Turbine</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Avg Fleet Health</span>
+          <strong id="kpi-health" class="kpi-value">--%</strong>
+          <span class="kpi-sub">Composite ML Health Index</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Active Alerts</span>
+          <strong id="kpi-alerts" class="kpi-value">0</strong>
+          <span class="kpi-sub" id="kpi-risk-breakdown">0 Critical · 0 Warning</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Downtime Prevented</span>
+          <strong id="kpi-downtime" class="kpi-value">0h</strong>
+          <span class="kpi-sub" id="kpi-maint-count">0 maintenance actions logged</span>
+        </article>
+      </div>
+    </section>
+
+    <div class="dashboard-layout">
+      <!-- Left / Main Column -->
+      <div class="main-column">
+        <!-- Equipment Fleet Grid -->
+        <section aria-labelledby="fleet-heading" class="panel">
+          <div class="panel-header">
+            <h2 id="fleet-heading">Equipment Fleet Health</h2>
+            <span class="muted-text">Click any asset to inspect live sensor telemetry</span>
+          </div>
+          <div id="fleet-grid" class="fleet-grid"></div>
+        </section>
+
+        <!-- Selected Equipment Telemetry & Diagnostics -->
+        <section aria-labelledby="telemetry-heading" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="telemetry-heading">Live Sensor Telemetry &amp; Diagnostics</h2>
+              <p id="selected-eq-subtitle" class="muted-text">Select an asset above</p>
+            </div>
+            <div class="fault-controls">
+              <label for="fault-mode-select" class="visually-hidden">Failure mode to simulate</label>
+              <select id="fault-mode-select" class="select-input">
+                <option value="bearing_wear">Bearing Wear</option>
+                <option value="thermal_overload">Thermal Overload</option>
+                <option value="seal_leak">Hydraulic / Seal Leak</option>
+                <option value="cavitation">Pump Cavitation</option>
+              </select>
+              <button id="btn-inject-fault" type="button" class="btn btn-warn">Simulate Fault</button>
+              <button id="btn-perform-maint" type="button" class="btn btn-success">Log Maintenance</button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="chart-box">
+              <h3>Health Score &amp; Failure Risk Trend</h3>
+              <canvas id="health-chart" width="560" height="200" aria-label="Health score and failure probability trend chart"></canvas>
+            </div>
+            <div class="chart-box">
+              <h3>Primary Sensor Deviations (Temp &amp; Vibration)</h3>
+              <canvas id="sensor-chart" width="560" height="200" aria-label="Temperature and vibration live sensor chart"></canvas>
+            </div>
+          </div>
+
+          <div class="diagnostics-grid">
+            <div class="diag-card">
+              <h3>Top Contributing Sensor Anomalies</h3>
+              <ul id="contributing-list" class="factor-list"></ul>
+            </div>
+            <div class="diag-card">
+              <h3>Recommended Maintenance Action</h3>
+              <div id="recommendation-box" class="recommendation-box"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right / Side Column -->
+      <aside class="side-column">
+        <!-- Alerts Feed -->
+        <section aria-labelledby="alerts-heading" class="panel">
+          <div class="panel-header">
+            <h2 id="alerts-heading">Alerts &amp; Action Queue</h2>
+          </div>
+          <div id="alerts-list" class="alerts-list">
+            <p class="muted-text">No active alerts. All equipment operating normally.</p>
+          </div>
+        </section>
+
+        <!-- ML Model Metrics -->
+        <section aria-labelledby="model-heading" class="panel">
+          <div class="panel-header">
+            <h2 id="model-heading">ML Model Performance</h2>
+            <span class="badge badge-info">Scikit-Learn</span>
+          </div>
+          <div id="model-metrics" class="model-metrics"></div>
+          <h3 class="sub-heading">Top Predictive Features</h3>
+          <ul id="feature-importance-list" class="feature-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

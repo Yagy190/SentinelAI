@@ -1,0 +1,65 @@
+{
+  "dataset": {
+    "total_rows": 3698,
+    "train_rows": 2782,
+    "test_rows": 916,
+    "positive_rate": 0.1947
+  },
+  "failure_classifier": {
+    "accuracy": 0.9585,
+    "precision": 0.7912,
+    "recall": 1.0,
+    "f1_score": 0.8834,
+    "roc_auc": 0.9976
+  },
+  "rul_regressor": {
+    "mae_hours": 45.42,
+    "rmse_hours": 61.22,
+    "r2_score": 0.3046
+  },
+  "failure_mode_classifier": {
+    "accuracy": 0.9836
+  },
+  "top_features": [
+    {
+      "feature": "acoustic_roll_mean_5",
+      "importance": 0.2802
+    },
+    {
+      "feature": "temp_pressure_ratio",
+      "importance": 0.176
+    },
+    {
+      "feature": "acoustic_norm",
+      "importance": 0.1192
+    },
+    {
+      "feature": "temp_roll_mean_5",
+      "importance": 0.0866
+    },
+    {
+      "feature": "acoustic_vibration_index",
+      "importance": 0.0549
+    },
+    {
+      "feature": "power_norm",
+      "importance": 0.0495
+    },
+    {
+      "feature": "press_roll_mean_5",
+      "importance": 0.0445
+    },
+    {
+      "feature": "power_efficiency",
+      "importance": 0.0418
+    },
+    {
+      "feature": "temp_norm",
+      "importance": 0.04
+    },
+    {
+      "feature": "press_norm",
+      "importance": 0.0314
+    }
+  ]
+}
